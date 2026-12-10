@@ -1,6 +1,6 @@
 [versions]
 mcmsgdef = "1.3.0"
-paper = "26.3.build.263-stable"
+paper = "26.3.build.273-stable"
 placeholderapi = "2.12.3"
 
 # gradle plugins
