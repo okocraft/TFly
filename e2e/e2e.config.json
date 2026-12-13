@@ -1,0 +1,13 @@
+{
+  "paperE2e": "0.6.0",
+  "dependencies": [
+    "luckperms",
+    {
+      "url": "https://github.com/PlaceholderAPI/PlaceholderAPI/releases/download/2.12.3/PlaceholderAPI-2.12.3.jar",
+      "sha256": "fde03259f5af6938f3c33eeb4d814000a1adabf1d2304ce14970be81f609a437"
+    }
+  ],
+  "minecraft": {
+    "fromCatalog": "../gradle/libs.versions.toml#paper"
+  }
+}
