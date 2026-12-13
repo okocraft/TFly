@@ -85,7 +85,7 @@ Related code:
 ### CB-006: Enabled worlds
 
 Description:
-`enabled-worlds` of `config.yml` (default `world`) lists the worlds where flight may run, by world name or by key (`minecraft:the_nether`). `resume` is refused elsewhere, a running flight ends when the player changes to another world, and returning does not restart it.
+`enabled-worlds` of `config.yml` (default `world`) lists the worlds where flight may run, by world name or by key (`minecraft:the_nether`). `resume` is refused elsewhere, a running flight ends when the player changes to a world that is not enabled, and returning does not restart it.
 
 Importance:
 Servers use it to keep flight out of worlds where it would break the game.
@@ -622,7 +622,7 @@ Operation:
 
 Pass criteria:
 - Alice has 100 seconds and does not fly; Bob flies from the join; the negative, missing and bad times are none.
-- The file has exactly three lines: Alice 120 seconds `true`, Dave 30 seconds `true`, Cleo about 40 seconds `false`; Bob (0), Erin and the bad UUID have none.
+- The file has exactly four lines: Alice 120 seconds `true`, Dave 30 seconds `true`, Frank 70 seconds `true` (a missing flag is `true`), Cleo about 40 seconds `false`; Bob (0), Erin and the bad UUID have none.
 - After the restart Cleo flies again, Alice has 2 minutes, Dave 30 seconds.
 
 Covers:
@@ -941,7 +941,7 @@ Possible regressions:
 - The flight is not switched, or not removed at the end.
 
 Recommended verification:
-Run BT-003, BT-004, BT-007 and BT-022.
+Run BT-003, BT-004 and BT-007.
 
 ### CT-002: Schedulers
 
@@ -969,7 +969,7 @@ Possible regressions:
 - A message shows an unresolved placeholder (see BT-021) or the wrong language.
 
 Recommended verification:
-Run BT-001, BT-002, BT-012 and BT-013.
+Run BT-001, BT-002, BT-012 and BT-013 (and BT-021 once decided).
 
 ### CT-004: Permissions
 

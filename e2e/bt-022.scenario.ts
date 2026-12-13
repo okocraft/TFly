@@ -16,7 +16,7 @@ export default scenario({
     await setTime(env, "Cleo", START_SECONDS);
     await console(env, "minecraft:gamemode creative Cleo");
     await console(env, "tfly resume Cleo");
-    await waitServerFlying(env, "Cleo", true);
+    const resumed = await waitServerFlying(env, "Cleo", true);
 
     await t.step("Cleo's flight is paused", async () => {
       await console(env, "tfly pause Cleo");
@@ -28,8 +28,12 @@ export default scenario({
       t.check({
         key: "creative-kept",
         title: "After pause Cleo, still in creative mode, may fly",
-        observed: { kept, server },
-        expect: { "creative flight is kept": server.mayfly },
+        observed: { resumed, kept, server },
+        expect: {
+          "the TFly flight had started (control)": resumed,
+          "the pause took effect": kept,
+          "creative flight is kept": server.mayfly,
+        },
       });
     });
   },

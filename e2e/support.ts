@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import type { E2eEnv, TestBot } from "@okocraft/paper-e2e";
 
 /** The packets that show flight to the client (abilities) and the action bar of the countdown. */
-export const FLIGHT_PACKETS = /abilities|action_bar/;
+const FLIGHT_PACKETS = /abilities|action_bar/;
 
 /** A bot that records what the client is told about flight. */
 export function flightBot(
@@ -14,7 +14,7 @@ export function flightBot(
 }
 
 /** How long the console gets to answer a command (it answers within a tick). */
-export const CONSOLE_ANSWER_MS = 700;
+const CONSOLE_ANSWER_MS = 700;
 
 /** How long a flight start or stop may take to show on the server (an entity-scheduler task and a tick). */
 export const FLIGHT_CHANGE_TIMEOUT_MS = 5_000;
@@ -23,7 +23,7 @@ export const FLIGHT_CHANGE_TIMEOUT_MS = 5_000;
 export const COUNTDOWN_WINDOW_MS = 2_500;
 
 /** The permission nodes the plugin checks. */
-export const ADMIN_NODES = [
+const ADMIN_NODES = [
   "tfly.command.add",
   "tfly.command.set",
   "tfly.command.check",
@@ -78,7 +78,7 @@ const FLAG_MAY_FLY = 4;
 const FLAG_FLYING = 2;
 
 /** The `flags` of every abilities packet a bot received, in order. */
-export function abilityFlags(bot: TestBot): number[] {
+function abilityFlags(bot: TestBot): number[] {
   return bot.packets
     .filter((p) => p.name === "abilities")
     .map((p) => (p.data as { flags: number }).flags);

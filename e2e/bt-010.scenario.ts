@@ -12,7 +12,7 @@ import {
   waitServerFlying,
 } from "./support.ts";
 
-const PLAYERS = ["Alice", "Bob", "Cleo", "Dave", "Erin"] as const;
+const PLAYERS = ["Alice", "Bob", "Cleo", "Dave", "Erin", "Frank"] as const;
 
 /** The stored data as an administrator might have left it: a valid line, a line that should resume, a negative time, a bad UUID, a UUID only, and a bad time. */
 const PLAYERS_DAT = [
@@ -22,6 +22,7 @@ const PLAYERS_DAT = [
   "not-a-uuid,100,false",
   offlineUuid("Dave"),
   `${offlineUuid("Erin")},abc,false`,
+  `${offlineUuid("Frank")},70`,
   "",
 ].join("\n");
 
@@ -34,7 +35,8 @@ export default scenario({
   bots: PLAYERS.map((name) => flightBot(name)),
   files: { "plugins/TFly/players.dat": PLAYERS_DAT },
   async run(env, t) {
-    const [alice, bob, cleo, dave, erin] = PLAYERS.map((n) => env.bot(n)) as [
+    const [alice, bob, cleo, dave, erin, frank] = PLAYERS.map((n) => env.bot(n)) as [
+      ReturnType<typeof env.bot>,
       ReturnType<typeof env.bot>,
       ReturnType<typeof env.bot>,
       ReturnType<typeof env.bot>,
@@ -50,6 +52,7 @@ export default scenario({
         cleo: await ask(env, cleo, "/tfly remaining"),
         dave: await ask(env, dave, "/tfly remaining"),
         erin: await ask(env, erin, "/tfly remaining"),
+        frank: await ask(env, frank, "/tfly remaining"),
       };
       t.check({
         key: "read",
@@ -63,6 +66,8 @@ export default scenario({
           cleoAnswer: answers.cleo,
           daveAnswer: answers.dave,
           erinAnswer: answers.erin,
+          frankAnswer: answers.frank,
+          frankFlight: await serverFlight(env, "Frank"),
         },
         expect: {
           "Alice has her 100 seconds and does not fly (flag true)":
@@ -74,6 +79,9 @@ export default scenario({
             answers.cleo[0] === "You have no remaining time for flight mode.",
           "Dave's line without a time is none":
             answers.dave[0] === "You have no remaining time for flight mode.",
+          "Frank's line without a flag keeps 70 seconds and does not start a flight (flag true)":
+            answers.frank[0] === "You have 1 minute 10 seconds left." &&
+            !(await serverFlight(env, "Frank")).flying,
           "Erin's bad time is none":
             answers.erin[0] === "You have no remaining time for flight mode.",
         },
@@ -114,7 +122,10 @@ export default scenario({
           "Cleo's time, left while flying (flag false)": file.some((l) =>
             new RegExp(`^${offlineUuid("Cleo")},(3[5-9]|40),false$`).test(l),
           ),
-          "Bob (time set to 0), Erin and the bad UUID have no line": file.length === 3,
+          "Frank's 70 seconds are saved with the flag true": file.includes(
+            `${offlineUuid("Frank")},70,true`,
+          ),
+          "Bob (time set to 0), Erin and the bad UUID have no line": file.length === 4,
         },
       });
     });

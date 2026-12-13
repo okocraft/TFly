@@ -40,13 +40,15 @@ export default scenario({
     });
 
     await t.step("Bob leaves and the console parses the placeholder for him", async () => {
+      const online = await parse("Bob");
       await bob.quit();
       const offline = await parse("Bob");
       t.check({
         key: "offline",
         title: "For a player who is offline the placeholder is empty",
-        observed: { offline },
+        observed: { online, offline },
         expect: {
+          "Bob's time was shown while he was online (control)": online[0] === "1 minute 30 seconds",
           "the console printed one empty answer": offline.length === 1 && offline[0] === "",
         },
       });
